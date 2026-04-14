@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | Techxagon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-indigo-900 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl p-8">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-gray-900">Welcome Back</h2>
+            <p class="text-gray-500 text-sm mt-2">Login with your Email or Phone Number</p>
+        </div>
+
+        <form action="{{ url_for('staff_login') }}" method="POST" class="space-y-6">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700">Email or Phone</label>
+                <input type="text" name="identifier" required placeholder="Enter email or phone number"
+                    class="w-full mt-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700">Password</label>
+                <input type="password" name="password" required placeholder="••••••••"
+                    class="w-full mt-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all">
+                Access Dashboard
+            </button>
+        </form>
+
+        <div class="mt-8 text-center">
+            <p class="text-sm text-gray-500">New Staff? <a href="{{ url_for('staff_signup') }}" class="text-indigo-600 font-bold">Register Profile</a></p>
+        </div>
+    </div>
+</body>
+</html>

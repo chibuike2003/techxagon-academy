@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal | Techxagon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        #sidebar { transition: transform 0.3s ease-in-out; }
+        
+        .fade-in-slide {
+            animation: fadeInSlide 0.5s ease-out forwards;
+        }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <div class="lg:hidden bg-indigo-950 text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
+        <div class="flex items-center space-x-2">
+            <div class="bg-indigo-500 p-1.5 rounded-lg">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+            </div>
+            <span class="font-bold tracking-tight">Staff Portal</span>
+        </div>
+        <button id="menuBtn" class="p-2 hover:bg-indigo-900 rounded-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+    </div>
+
+    <aside id="sidebar" class="w-64 bg-indigo-950 text-white fixed h-full z-50 -translate-x-full lg:translate-x-0 flex flex-col">
+        <div class="p-6 border-b border-indigo-900/50 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-500 p-2 rounded-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                <span class="text-lg font-bold tracking-tight">Staff Portal</span>
+            </div>
+            <button id="closeBtn" class="lg:hidden text-indigo-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="{{ url_for('staff_dashboard') }}" class="flex items-center space-x-3 px-4 py-3 bg-indigo-600 rounded-xl text-white font-medium transition shadow-lg shadow-indigo-900/20">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-indigo-300 hover:bg-indigo-900 hover:text-white rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span>Curriculum</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-indigo-300 hover:bg-indigo-900 hover:text-white rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                <span>My Students</span>
+            </a>
+
+ <a href="{{ url_for('file_submission') }}" class="flex items-center space-x-3 px-4 py-3 text-indigo-300 hover:bg-indigo-900 hover:text-white rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                <span>Request / Uploads</span>
+            </a>
+
+
+          <a href="{{ url_for('contact') }}" class="flex items-center space-x-3 px-4 py-3 text-indigo-300 hover:bg-indigo-900 hover:text-white rounded-xl transition">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+    </svg>
+    <span>Contact The Admins</span>
+</a>
+        </nav>
+
+        <div class="p-4 border-t border-indigo-900/50">
+            <a href="{{ url_for('staff_logout') }}" class="flex items-center space-x-3 px-4 py-3 text-rose-400 hover:bg-rose-500/10 rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <main class="lg:ml-64 p-4 md:p-8">
+        <div class="max-w-6xl mx-auto">
+            
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-6">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-slate-900">Welcome, {{ current_user.fullname }}</h1>
+                    <p class="text-slate-500">Personnel Portal for <span class="text-indigo-600 font-semibold">{{ current_user.school_name }}</span></p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-white px-3 md:px-4 py-2 rounded-2xl border shadow-sm flex items-center space-x-3">
+                        <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-xs md:text-sm font-bold text-slate-700 whitespace-nowrap">ID: {{ current_user.staff_id }}</span>
+                    </div>
+                    <img class="w-10 h-10 md:w-12 md:h-12 rounded-2xl border-2 border-white shadow-md flex-shrink-0" 
+                         src="https://ui-avatars.com/api/?name={{ current_user.fullname }}&background=4f46e5&color=fff" alt="Avatar">
+                </div>
+            </header>
+
+            <div class="mb-8 glass-card p-4 rounded-3xl">
+                <div class="flex items-center justify-between mb-2 px-2">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Profile Completion</span>
+                    <span class="text-xs font-bold text-indigo-600">85%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div class="bg-indigo-600 h-full rounded-full transition-all duration-1000" style="width: 85%"></div>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <div class="space-y-4 mb-8">
+                  {% for category, message in messages %}
+                    <div class="fade-in-slide p-4 md:p-5 rounded-2xl flex items-start space-x-4 border shadow-sm transition-all
+                        {% if category == 'success' %} bg-emerald-50 border-emerald-200 text-emerald-800
+                        {% elif category == 'warning' %} bg-amber-50 border-amber-200 text-amber-800
+                        {% else %} bg-indigo-50 border-indigo-200 text-indigo-800 {% endif %}">
+                        <div class="flex-shrink-0 mt-0.5">
+                            {% if category == 'success' %}
+                                <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            {% else %}
+                                <svg class="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            {% endif %}
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold leading-none mb-1">{{ 'Success' if category == 'success' else 'Notification' }}</p>
+                            <div class="text-xs md:text-sm opacity-90 leading-relaxed">{{ message|safe }}</div>
+                        </div>
+                        <button onclick="this.parentElement.remove()" class="flex-shrink-0 opacity-40 hover:opacity-100 transition-opacity">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <div class="glass-card rounded-3xl shadow-sm overflow-hidden border border-slate-200">
+                        <div class="px-6 md:px-8 py-5 md:py-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                            <h3 class="text-lg font-bold text-slate-800">Professional Profile</h3>
+                            <button onclick="document.getElementById('edit-section').scrollIntoView({behavior: 'smooth'})" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                                Edit Details
+                            </button>
+                        </div>
+                        <div class="p-6 md:p-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Full Legal Name</label>
+                                    <p class="text-slate-900 font-medium">{{ current_user.fullname }}</p>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Official Email</label>
+                                    <p class="text-slate-900 font-medium break-all">{{ current_user.email }}</p>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Phone Number</label>
+                                    <p class="text-slate-900 font-medium">{{ current_user.phone or 'Not Provided' }}</p>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Assigned Institution</label>
+                                    <p class="text-slate-900 font-medium">{{ current_user.school_name }}</p>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Origin & LGA</label>
+                                    <p class="text-slate-900 font-medium">{{ current_user.state_of_origin or 'Not Set' }}, {{ current_user.lga or '-' }}</p>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Gender / Status</label>
+                                    <p class="text-slate-900 font-medium">{{ current_user.gender or '-' }} — {{ current_user.marital_status or '-' }}</p>
+                                </div>
+                                <div class="md:col-span-2 space-y-1">
+                                    <label class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Residential Address</label>
+                                    <p class="text-slate-900 font-medium leading-relaxed">{{ current_user.address or 'No address provided' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="edit-section" class="glass-card rounded-3xl shadow-sm overflow-hidden border border-slate-200">
+                        <div class="px-6 md:px-8 py-5 md:py-6 border-b border-slate-100 bg-indigo-50/30">
+                            <h3 class="text-lg font-bold text-slate-800">Update Information</h3>
+                            <p class="text-xs text-slate-500">Update your personal contact and demographic details.</p>
+                        </div>
+                        <form action="{{ url_for('update_staff_profile') }}" method="POST" class="p-6 md:p-8 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-1">
+                                    <label class="text-xs font-bold text-slate-500">Phone Number</label>
+                                    <input type="text" name="phone" value="{{ current_user.phone }}" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-bold text-slate-500">Gender</label>
+                                    <select name="gender" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                                        <option value="Male" {{ 'selected' if current_user.gender == 'Male' }}>Male</option>
+                                        <option value="Female" {{ 'selected' if current_user.gender == 'Female' }}>Female</option>
+                                        <option value="Other" {{ 'selected' if current_user.gender == 'Other' }}>Other</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-bold text-slate-500">State of Origin</label>
+                                    <input type="text" name="state_of_origin" value="{{ current_user.state_of_origin }}" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-bold text-slate-500">LGA</label>
+                                    <input type="text" name="lga" value="{{ current_user.lga }}" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                                </div>
+                                <div class="md:col-span-2 space-y-1">
+                                    <label class="text-xs font-bold text-slate-500">Residential Address</label>
+                                    <textarea name="address" rows="2" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">{{ current_user.address }}</textarea>
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">
+                                    Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-indigo-600 rounded-3xl p-6 text-white shadow-xl shadow-indigo-200">
+                        <h4 class="font-bold text-lg mb-2">Need Help?</h4>
+                        <p class="text-indigo-100 text-sm mb-4 leading-relaxed">Having issues with your dashboard or profile data? Contact the system administrator.</p>
+                        <a href="mailto:support@techxagon.com" class="block text-center py-3 bg-white text-indigo-600 rounded-xl font-bold text-sm hover:bg-indigo-50 transition">
+                            Contact Support
+                        </a>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 shadow-sm border border-slate-200">
+                        <h4 class="font-bold text-slate-800 mb-4">Quick Stats</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-2xl">
+                                <span class="text-xs font-bold text-slate-500">Account Status</span>
+                                <span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">Active</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-2xl">
+                                <span class="text-xs font-bold text-slate-500">Joined Date</span>
+                                <span class="text-xs font-bold text-slate-700">{{ current_user.created_at.strftime('%b %Y') }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 shadow-sm border border-slate-200">
+                        <h4 class="font-bold text-slate-800 mb-4">Upcoming Events</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 mt-2 bg-amber-500 rounded-full flex-shrink-0"></div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900 leading-tight">Staff Meeting</p>
+                                    <p class="text-xs text-slate-500">Tomorrow, 10:00 AM</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 mt-2 bg-blue-500 rounded-full flex-shrink-0"></div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900 leading-tight">Curriculum Update</p>
+                                    <p class="text-xs text-slate-500">Friday, 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-3xl shadow-sm overflow-hidden border border-slate-200 mt-8">
+    <div class="px-6 md:px-8 py-5 md:py-6 border-b border-slate-100 flex items-center justify-between bg-white">
+        <h3 class="text-lg font-bold text-slate-800">Your Support Inquiries</h3>
+        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-bold rounded-full">
+            {{ messages_sent|length }} Sent
+        </span>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50/50">
+                    <th class="px-6 py-4 text-[10px] uppercase font-bold text-slate-400 tracking-wider">Date</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-bold text-slate-400 tracking-wider">Subject</th>
+                    <th class="px-6 py-4 text-[10px] uppercase font-bold text-slate-400 tracking-wider">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for msg in messages_sent %}
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="px-6 py-4 text-sm text-slate-600">
+                        {{ msg.created_at.strftime('%d %b, %Y') }}
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="text-sm font-medium text-slate-900">{{ msg.subject }}</p>
+                        <p class="text-xs text-slate-500 truncate max-w-[200px]">{{ msg.message }}</p>
+                    </td>
+                    <td class="px-6 py-4">
+                        {% if msg.is_read %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                            Seen
+                        </span>
+                        {% else %}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                            Pending
+                        </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" class="px-6 py-10 text-center text-slate-400 text-sm italic">
+                        No messages sent to admin yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- My Uploaded Documents Section -->
+<div class="mt-12 bg-white rounded-3xl shadow-sm border border-slate-100 p-8">
+    <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-slate-800">My Uploaded Documents</h3>
+        <a href="{{ url_for('file_submission') }}" 
+           class="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium text-sm rounded-2xl transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Upload New Document
+        </a>
+    </div>
+
+    {% if submissions %}
+    <div class="space-y-5">
+        {% for sub in submissions %}
+        <div class="group border border-slate-200 hover:border-indigo-300 rounded-2xl p-6 transition-all duration-200">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-6">
+                
+                <!-- File Information -->
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 flex-shrink-0 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2 2 2 0 01-2-2 2 2 0 012-2 2 2 0 01-2-2 2 2 0 012-2 2 2 0 01-2-2 2 2 0 012-2z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-slate-900 text-base leading-tight truncate">{{ sub.purpose }}</p>
+                            <p class="text-sm text-slate-500 mt-1 truncate">{{ sub.filename }}</p>
+                            
+                            <div class="flex items-center gap-4 text-xs text-slate-400 mt-3">
+                                <span>{{ sub.created_at.strftime('%d %b %Y') }}</span>
+                                <span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+                                <span>{{ (sub.file_size / (1024 * 1024))|round(2) }} MB</span>
+                                <span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+                                <span class="uppercase font-medium">{{ sub.file_type or 'file' }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-3">
+                    <!-- View Button -->
+                    <a href="{{ url_for('download_submission', submission_id=sub.id) }}" 
+                       target="_blank"
+                       class="flex-1 sm:flex-none px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-2xl transition flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5 16.477 5 20.268 7.943 21.542 12 20.268 16.057 16.477 19 12 19 7.523 19 3.732 16.057 2.458 12z" />
+                        </svg>
+                        View
+                    </a>
+
+                    <!-- Download Button -->
+                    <a href="{{ url_for('download_submission', submission_id=sub.id) }}?download=1" 
+                       class="flex-1 sm:flex-none px-6 py-3 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 text-slate-700 text-sm font-medium rounded-2xl transition flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v-4m0 0l4 4m-4-4l4-4m12 0v4m0 0l-4-4m4 4l-4 4" />
+                        </svg>
+                        Download
+                    </a>
+                </div>
+            </div>
+
+            <!-- Optional Notes -->
+            {% if sub.message %}
+            <div class="mt-5 pt-5 border-t border-slate-100">
+                <p class="text-xs text-slate-500">
+                    <span class="font-medium text-slate-600">Note:</span> 
+                    {{ sub.message }}
+                </p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-16">
+        <div class="w-16 h-16 mx-auto bg-slate-100 rounded-2xl flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2 2 2 0 01-2-2 2 2 0 012-2 2 2 0 01-2-2 2 2 0 012-2z" />
+            </svg>
+        </div>
+        <p class="mt-6 text-slate-500">You haven't uploaded any documents yet.</p>
+        <a href="{{ url_for('file_submission') }}" 
+           class="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-2xl hover:bg-indigo-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Upload Your First Document
+        </a>
+    </div>
+    {% endif %}
+</div>
+    </main>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleSidebar);
+        closeBtn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+</html>

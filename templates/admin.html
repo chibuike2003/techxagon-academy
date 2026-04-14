@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechXagon Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --dark: #1e2937;
+            --light: #f8fafc;
+        }
+        
+        body {
+            background: #f1f5f9;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        .sidebar {
+            background: var(--dark);
+            height: 100vh;
+            position: fixed;
+            width: 260px;
+            padding-top: 20px;
+            color: white;
+        }
+        
+        .nav-link {
+            color: #cbd5e1;
+            padding: 12px 24px;
+            border-radius: 8px;
+            margin: 4px 12px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+        }
+        
+        .table th {
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        .search-input {
+            border-radius: 50px;
+            padding-left: 45px;
+        }
+        
+        .action-btn {
+            padding: 6px 14px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="px-4 py-3 border-bottom border-secondary">
+            <h3 class="mb-0 text-white fw-bold">
+                <i class="fas fa-cube me-2"></i> TechXagon
+            </h3>
+            <small class="text-indigo-300">Admin Portal</small>
+        </div>
+        
+        <div class="mt-4">
+            <a href="{{ url_for('admindashboard') }}" class="nav-link active">
+                <i class="fas fa-tachometer-alt me-3"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-users me-3"></i> Staff Management
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-user-shield me-3"></i> Admins
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-history me-3"></i> Audit Logs
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog me-3"></i> Settings
+            </a>
+        </div>
+
+        <div class="position-absolute bottom-0 w-100 p-4">
+            <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-user-circle fa-3x text-light"></i>
+                </div>
+                <div class="ms-3">
+                    <strong>{{ current_user.fullname if current_user else 'Admin' }}</strong><br>
+                    <small class="text-muted">Administrator</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <h1 class="fw-bold text-dark">Admin Dashboard</h1>
+            
+            <div class="d-flex align-items-center gap-3">
+                <form class="d-flex" method="GET">
+                    <div class="input-group" style="width: 320px;">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search"></i></span>
+                        <input type="text" name="q" class="form-control search-input border-start-0" 
+                               placeholder="Search admins or staff..." value="{{ stats.search_query }}">
+                    </div>
+                </form>
+                
+                <button class="btn btn-primary px-4" data-bs-toggle="modal" data-bs-target="#inviteModal">
+                    <i class="fas fa-plus me-2"></i> Invite Staff
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="card stat-card h-100 text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="opacity-75">Total Admins</h6>
+                                <h2 class="fw-bold mb-0">{{ stats.total_admins }}</h2>
+                            </div>
+                            <i class="fas fa-user-shield fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card h-100 text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="opacity-75">Total Staff</h6>
+                                <h2 class="fw-bold mb-0">{{ stats.total_staffs }}</h2>
+                            </div>
+                            <i class="fas fa-users fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card h-100 text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="opacity-75">Pending Approvals</h6>
+                                <h2 class="fw-bold mb-0">{{ stats.pending_count }}</h2>
+                            </div>
+                            <i class="fas fa-clock fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card h-100 text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="opacity-75">Active Staff</h6>
+                                <h2 class="fw-bold mb-0">{{ stats.active_staff_count }}</h2>
+                            </div>
+                            <i class="fas fa-check-circle fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Recent Admins -->
+            <div class="col-lg-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">Recent Admins</h5>
+                        <a href="#" class="text-primary small">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Joined</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for admin in stats.admins_list %}
+                                    <tr>
+                                        <td><strong>{{ admin.fullname }}</strong></td>
+                                        <td>{{ admin.email }}</td>
+                                        <td>{{ admin.created_at.strftime('%b %d, %Y') }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Staff -->
+            <div class="col-lg-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">Recent Staff</h5>
+                        <a href="#" class="text-primary small">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Staff ID</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for staff in stats.staffs_list %}
+                                    <tr>
+                                        <td><strong>{{ staff.fullname }}</strong></td>
+                                        <td>{{ staff.staff_id }}</td>
+                                        <td>
+                                            <span class="badge {{ 'bg-success' if staff.is_active else 'bg-secondary' }}">
+                                                {{ 'Active' if staff.is_active else 'Inactive' }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <!-- Edit -->
+                                                <button class="btn btn-sm btn-outline-primary action-btn" 
+                                                        data-bs-toggle="modal" 
+                                                        data-bs-target="#editModal{{ staff.id }}"
+                                                        title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                
+                                                <!-- Toggle Status -->
+                                                <form method="POST" action="{{ url_for('toggle_staff_status', staff_id=staff.id) }}" style="display:inline;">
+                                                    <button type="submit" class="btn btn-sm {{ 'btn-outline-warning' if staff.is_active else 'btn-outline-success' }} action-btn"
+                                                            title="{{ 'Deactivate' if staff.is_active else 'Activate' }}">
+                                                        <i class="fas {{ 'fa-toggle-off' if staff.is_active else 'fa-toggle-on' }}"></i>
+                                                    </button>
+                                                </form>
+                                                
+                                                <!-- Reset Password -->
+                                                <form method="POST" action="{{ url_for('reset_staff_password', staff_id=staff.id) }}" style="display:inline;"
+                                                      onsubmit="return confirm('Generate new password for this staff?')">
+                                                    <button type="submit" class="btn btn-sm btn-outline-info action-btn" title="Reset Password">
+                                                        <i class="fas fa-key"></i>
+                                                    </button>
+                                                </form>
+                                                
+                                                <!-- Delete -->
+                                                <form method="POST" action="{{ url_for('delete_staff', staff_id=staff.id) }}" style="display:inline;"
+                                                      onsubmit="return confirm('Are you sure you want to delete this staff?')">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger action-btn" title="Delete">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-semibold">Recent Audit Logs</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Action</th>
+                                <th>Target</th>
+                                <th>Admin</th>
+                                <th>IP Address</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in stats.logs %}
+                            <tr>
+                                <td><span class="badge bg-light text-dark">{{ log.action }}</span></td>
+                                <td><strong>{{ log.target_name }}</strong></td>
+                                <td>{{ log.admin.fullname if log.admin else 'System' }}</td>
+                                <td><code>{{ log.ip_address }}</code></td>
+                                <td>{{ log.created_at.strftime('%b %d, %H:%M') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Invite Staff Modal -->
+<div class="modal fade" id="inviteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Invite New Staff</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('approve_staff') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">School Name</label>
+                        <input type="text" name="school_name" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Send Invitation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

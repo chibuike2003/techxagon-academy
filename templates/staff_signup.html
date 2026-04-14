@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Registration | Techxagon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 font-[Inter] py-12 px-4">
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+        <div class="bg-indigo-900 p-8 text-center text-white">
+            <h2 class="text-3xl font-bold">Staff Onboarding</h2>
+            <p class="text-indigo-200 mt-2 text-sm uppercase tracking-widest font-semibold">Official Personnel Registration</p>
+        </div>
+
+        <form action="{{ url_for('staff_signup') }}" method="POST" class="p-8 lg:p-12">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="mb-6 p-4 rounded-xl bg-{{ 'red' if category == 'danger' else 'green' }}-50 text-{{ 'red' if category == 'danger' else 'green' }}-700 border border-{{ 'red' if category == 'danger' else 'green' }}-200">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <h3 class="text-indigo-600 font-bold text-sm uppercase border-b pb-2">Personal Identity</h3>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" name="fullname" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Gender</label>
+                            <select name="gender" class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none">
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Marital Status</label>
+                            <select name="marital_status" class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none">
+                                <option>Single</option>
+                                <option>Married</option>
+                                <option>Divorced</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Birthday</label>
+                        <input type="date" name="birthday" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none">
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-indigo-600 font-bold text-sm uppercase border-b pb-2">Contact & Origin</h3>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Official Email (Must be Authorized)</label>
+                        <input type="email" name="email" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Phone Number</label>
+                        <input type="tel" name="phone" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">State of Origin</label>
+                            <input type="text" name="state_of_origin" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">LGA</label>
+                            <input type="text" name="lga" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 space-y-4">
+                    <h3 class="text-indigo-600 font-bold text-sm uppercase border-b pb-2">Location & Security</h3>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Residential Address</label>
+                        <textarea name="address" rows="2" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Password</label>
+                            <input type="password" name="password" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                            <input type="password" name="confirm_password" required class="w-full mt-1 px-4 py-2 bg-gray-50 border rounded-lg outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                <button type="submit" class="w-full md:w-64 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all">
+                    Register Account
+                </button>
+                <p class="mt-4 text-sm text-gray-500">Already have an account? <a href="{{ url_for('staff_login') }}" class="text-indigo-600 font-semibold">Login here</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
